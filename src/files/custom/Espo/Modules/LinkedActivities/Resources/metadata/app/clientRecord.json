@@ -1,0 +1,7 @@
+{
+    "panels": {
+        "tasks": {
+            "view": "linked-activities:views/record/panels/tasks"
+        }
+    }
+}
