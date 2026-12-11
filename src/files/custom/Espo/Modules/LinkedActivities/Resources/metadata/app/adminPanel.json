@@ -1,0 +1,14 @@
+{
+    "customization": {
+        "itemList": [
+            "__APPEND__",
+            {
+                "url": "#Admin/linkedActivities",
+                "label": "Linked Activities",
+                "iconClass": "fas fa-link",
+                "description": "linkedActivities",
+                "view": "linked-activities:views/admin/setup"
+            }
+        ]
+    }
+}
