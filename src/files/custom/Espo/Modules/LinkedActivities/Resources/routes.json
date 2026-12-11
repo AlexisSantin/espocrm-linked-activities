@@ -1,0 +1,17 @@
+[
+    {
+        "method": "get",
+        "route": "/LinkedActivities/setup",
+        "actionClassName": "Espo\\Modules\\LinkedActivities\\Api\\GetSetup"
+    },
+    {
+        "method": "put",
+        "route": "/LinkedActivities/setup",
+        "actionClassName": "Espo\\Modules\\LinkedActivities\\Api\\PutSetup"
+    },
+    {
+        "method": "get",
+        "route": "/LinkedActivities/:entityType/:id/tasks",
+        "actionClassName": "Espo\\Modules\\LinkedActivities\\Api\\GetTasks"
+    }
+]

@@ -1,0 +1,14 @@
+{
+    "module": "LinkedActivities",
+    "name": "Linked Activities",
+    "description": "Link a meeting, a call, a task or a case to several records (organizations, opportunities, accounts, cases…). Choose the records in Administration › Linked Activities: the extension creates the relationships and adds the fields to the forms. Linked meetings and calls show in the Activities and History panels of every linked record, tasks in its Tasks panel. Users only see what they are allowed to see. Uninstalling removes what the extension created. Source code, documentation and issues: https://github.com/AlexisSantin/espocrm-linked-activities",
+    "author": "Alexis SANTIN",
+    "bundled": true,
+    "acceptableVersions": [
+        ">=10.0.3"
+    ],
+    "php": [
+        ">=8.3"
+    ],
+    "scripts": []
+}

@@ -1,0 +1,28 @@
+{
+    "linkLabels": {
+        "Meeting": "Linked meetings",
+        "Call": "Linked calls",
+        "Task": "Linked tasks",
+        "Case": "Linked cases"
+    },
+    "labels": {
+        "Record": "Record",
+        "manual": "manual",
+        "Hide": "Hide",
+        "Show": "show"
+    },
+    "messages": {
+        "intro": "Tick the records each kind of activity can be linked to. For each ticked box, the extension creates the relationship and adds the field to the activity form. Linked meetings and calls are then shown in the Activities and History panels of each record, and linked tasks in its Tasks panel.",
+        "caseNote": "Linked cases are shown in a “Linked cases” panel at the bottom of the record: EspoCRM does not show cases in the Activities and History panels.",
+        "removeNote": "Unticking a box removes the relationship and the field from the form. The links already entered stay in the database and come back if you tick the box again. Uninstalling the extension removes all the relationships it created in the same way.",
+        "listNote": "To show these fields as columns in lists, add them in the Layout Manager, List layout.",
+        "confirmRemove": "These relationships will be removed: {list}. The links already entered stay in the database and come back if you tick the boxes again. Continue?",
+        "saving": "Updating the relationships… This can take a few seconds.",
+        "manualTitle": "Relationship created in the Entity Manager: change or remove it there.",
+        "attendees": "Already linked through the attendees.",
+        "noPanel": "These records have no panel for this kind of activity.",
+        "same": "Same entity.",
+        "hideTitle": "Hide this row, if you never link activities to these records. It can be shown again from below the table.",
+        "hiddenList": "Hidden rows:"
+    }
+}

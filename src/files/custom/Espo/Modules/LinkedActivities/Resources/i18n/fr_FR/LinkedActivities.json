@@ -1,0 +1,28 @@
+{
+    "linkLabels": {
+        "Meeting": "Rendez-vous liés",
+        "Call": "Appels liés",
+        "Task": "Tâches liées",
+        "Case": "Tickets liés"
+    },
+    "labels": {
+        "Record": "Fiche",
+        "manual": "manuelle",
+        "Hide": "Masquer",
+        "Show": "afficher"
+    },
+    "messages": {
+        "intro": "Cochez les fiches auxquelles chaque type d'activité peut être relié. Pour chaque case cochée, l'extension crée la relation et ajoute le champ au formulaire de l'activité. Les rendez-vous et les appels reliés s'affichent alors dans les panneaux Activités et Historique de chaque fiche, et les tâches dans son panneau Tâches.",
+        "caseNote": "Les tickets reliés s'affichent dans un panneau « Tickets liés » en bas de la fiche : EspoCRM ne montre pas les tickets dans les panneaux Activités et Historique.",
+        "removeNote": "Décocher une case retire la relation et le champ du formulaire. Les liens déjà saisis restent en base et réapparaissent si vous recochez la case. La désinstallation de l'extension retire de la même façon toutes les relations qu'elle a créées.",
+        "listNote": "Pour afficher ces champs en colonne dans les listes, ajoutez-les dans le Gestionnaire de mises en page, vue Liste.",
+        "confirmRemove": "Ces relations vont être retirées : {list}. Les liens déjà saisis restent en base et réapparaîtront si vous recochez les cases. Continuer ?",
+        "saving": "Mise à jour des relations… Cela peut prendre quelques secondes.",
+        "manualTitle": "Relation créée dans le Gestionnaire des entités : modifiez-la ou supprimez-la là-bas.",
+        "attendees": "Déjà reliés par les participants.",
+        "noPanel": "Ces fiches n'ont pas de panneau pour ce type d'activité.",
+        "same": "Même entité.",
+        "hideTitle": "Masquer cette ligne, si vous n'y reliez jamais d'activités. Elle reste affichable en bas du tableau.",
+        "hiddenList": "Lignes masquées :"
+    }
+}
