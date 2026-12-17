@@ -25,6 +25,7 @@ namespace Espo\Modules\LinkedActivities\Tools\Activities;
 use Espo\Core\Di\InjectableFactoryAware;
 use Espo\Core\InjectableFactory;
 use Espo\Modules\Crm\Tools\Activities\Service as CoreService;
+use Espo\Modules\LinkedActivities\Tools\Options;
 use Espo\ORM\Entity;
 use Espo\ORM\Query\Select;
 
@@ -34,7 +35,8 @@ use Espo\ORM\Query\Select;
  *
  * Bound in place of the core service by the module's Binding, only when {@see Compatibility}
  * confirms the overridden method. The constructor is the core one: the own dependencies come
- * through the setter, so a change of the core constructor does not break this class.
+ * through the setter, so a change of the core constructor does not break this class. With the
+ * switch of Administration > Linked Activities off, the panels show what the core shows.
  */
 class Service extends CoreService implements InjectableFactoryAware
 {
@@ -56,11 +58,17 @@ class Service extends CoreService implements InjectableFactoryAware
 
         $builder = $this->getLinkedQueryBuilder();
 
-        if (!$builder) {
+        if (!$builder || !$this->isEnabled()) {
             return $queries;
         }
 
         return $builder->addLinkedQueries($queries, $entity, $scope, $statusList);
+    }
+
+    private function isEnabled(): bool
+    {
+        return !$this->linkedActivitiesInjectableFactory ||
+            $this->linkedActivitiesInjectableFactory->create(Options::class)->isEnabled();
     }
 
     private function getLinkedQueryBuilder(): ?LinkedQueryBuilder

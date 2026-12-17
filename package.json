@@ -1,6 +1,6 @@
 {
   "name": "espocrm-ext-linked-activities",
-  "version": "0.3.3",
+  "version": "0.4.0",
   "description": "Linked Activities for EspoCRM: link a meeting, a call, a task or a case to several records, each of which lists it in its panels.",
   "scripts": {
     "copy": "node build --copy",

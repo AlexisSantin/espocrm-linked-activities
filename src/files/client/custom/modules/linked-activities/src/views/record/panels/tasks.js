@@ -23,15 +23,16 @@ import TasksPanelView from 'crm:views/record/panels/tasks';
 
 /**
  * The Tasks panel, also listing the tasks linked to the record through custom many-to-many
- * relationships from Task. When the record's entity type has no such relationship, or when the
- * user cannot read the fields involved, nothing changes: the native list is loaded.
+ * relationships from Task. When the record's entity type has no such relationship, when the
+ * user cannot read the fields involved, or when the administrator turned the display off, nothing
+ * changes: the native list is loaded.
  */
 class LinkedActivitiesTasksPanelView extends TasksPanelView {
 
     setup() {
         super.setup();
 
-        if (!this.hasLinkedTasks()) {
+        if (this.getConfig().get('linkedActivitiesEnabled') === false || !this.hasLinkedTasks()) {
             return;
         }
 

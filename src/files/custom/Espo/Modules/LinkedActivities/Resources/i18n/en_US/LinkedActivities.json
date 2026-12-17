@@ -9,7 +9,8 @@
         "Record": "Record",
         "manual": "manual",
         "Hide": "Hide",
-        "Show": "show"
+        "Show": "show",
+        "enabled": "Show linked activities in the records' panels"
     },
     "messages": {
         "intro": "Tick the records each kind of activity can be linked to. For each ticked box, the extension creates the relationship and adds the field to the activity form. Linked meetings and calls are then shown in the Activities and History panels of each record, and linked tasks in its Tasks panel.",
@@ -23,6 +24,7 @@
         "noPanel": "These records have no panel for this kind of activity.",
         "same": "Same entity.",
         "hideTitle": "Hide this row, if you never link activities to these records. It can be shown again from below the table.",
-        "hiddenList": "Hidden rows:"
+        "hiddenList": "Hidden rows:",
+        "enabledNote": "Ticked: the Activities, History and Tasks panels of a record also show the meetings, calls and tasks linked to it through the relationships of the table below. Unticked: they show only EspoCRM's own activities. The relationships, the fields of the forms and the “Linked cases” panels stay; untick the boxes of the table to remove them."
     }
 }

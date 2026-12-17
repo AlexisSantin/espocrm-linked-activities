@@ -30,6 +30,7 @@ use Espo\Core\Exceptions\Error;
 use Espo\Core\InjectableFactory;
 use Espo\Core\Utils\Config;
 use Espo\Core\Utils\Config\ConfigWriter;
+use Espo\Modules\LinkedActivities\Tools\Options;
 use Espo\Core\Utils\File\Manager as FileManager;
 use Espo\Core\Utils\Json;
 use Espo\Core\Utils\Language;
@@ -115,6 +116,7 @@ class SetupService
      *         cells: array<string, array{status: string, link?: string, reason?: string}>
      *     }>,
      *     hiddenList: string[],
+     *     enabled: bool,
      * }
      */
     public function getState(): array
@@ -143,6 +145,7 @@ class SetupService
                 fn ($entityType) => in_array($entityType, $this->getTargetList(), true) &&
                     $this->isHideable($entityType)
             )),
+            'enabled' => $this->config->get(Options::ENABLED) !== false,
         ];
     }
 

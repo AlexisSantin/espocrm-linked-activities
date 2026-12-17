@@ -1,0 +1,8 @@
+{
+    "fields": {
+        "linkedActivitiesEnabled": {
+            "type": "bool",
+            "default": true
+        }
+    }
+}

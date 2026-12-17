@@ -9,7 +9,8 @@
         "Record": "Fiche",
         "manual": "manuelle",
         "Hide": "Masquer",
-        "Show": "afficher"
+        "Show": "afficher",
+        "enabled": "Afficher les activités liées dans les panneaux des fiches"
     },
     "messages": {
         "intro": "Cochez les fiches auxquelles chaque type d'activité peut être relié. Pour chaque case cochée, l'extension crée la relation et ajoute le champ au formulaire de l'activité. Les rendez-vous et les appels reliés s'affichent alors dans les panneaux Activités et Historique de chaque fiche, et les tâches dans son panneau Tâches.",
@@ -23,6 +24,7 @@
         "noPanel": "Ces fiches n'ont pas de panneau pour ce type d'activité.",
         "same": "Même entité.",
         "hideTitle": "Masquer cette ligne, si vous n'y reliez jamais d'activités. Elle reste affichable en bas du tableau.",
-        "hiddenList": "Lignes masquées :"
+        "hiddenList": "Lignes masquées :",
+        "enabledNote": "Coché : les panneaux Activités, Historique et Tâches d'une fiche montrent aussi les rendez-vous, appels et tâches qui lui sont liés par les relations du tableau ci-dessous. Décoché : ils ne montrent que les activités propres à EspoCRM. Les relations, les champs des formulaires et les panneaux « Tickets liés » restent ; décochez les cases du tableau pour les retirer."
     }
 }

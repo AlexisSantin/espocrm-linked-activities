@@ -43,11 +43,13 @@ A many-to-many relationship you created yourself in the Entity Manager, from Mee
 
 To show the fields as columns in lists, add them in **Layout Manager → List**.
 
+**Turning the display off:** at the top of the page, *Show linked activities in the records' panels* is ticked by default. Unticked, the Activities, History and Tasks panels show only EspoCRM's own activities, for everyone. The relationships, the fields of the forms, the links entered and the *Linked cases* panels stay: untick the boxes of the table to remove them. Tick it again and the panels list the linked activities again.
+
 Before changing anything, the extension checks that EspoCRM can write the metadata files involved, in `custom/Espo/Custom/Resources/metadata`. If it cannot, the page names the files and nothing is changed: give them back to the user the web server runs as, then save again. Dynamic logic files (`logicDefs`) are only written when they hold a condition on one of the extension's fields.
 
 ## Uninstalling
 
-Uninstalling the extension removes what it created: the relationships, their fields in the forms, their panels, their labels and the list of hidden rows. Forms that only had the extension's fields added go back to EspoCRM's default layout. Relationships created in the Entity Manager are left alone.
+Uninstalling the extension removes what it created: the relationships, their fields in the forms, their panels, their labels, the list of hidden rows and the display setting. Forms that only had the extension's fields added go back to EspoCRM's default layout. Relationships created in the Entity Manager are left alone.
 
 The links entered are kept in the database. If you install the extension again and tick the same boxes, they come back. Upgrading the extension removes nothing.
 

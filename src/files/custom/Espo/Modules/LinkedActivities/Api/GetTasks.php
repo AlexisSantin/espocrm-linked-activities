@@ -34,13 +34,15 @@ use Espo\Core\Exceptions\Forbidden;
 use Espo\Core\Exceptions\NotFound;
 use Espo\Core\Record\SearchParamsFetcher;
 use Espo\Modules\Crm\Entities\Task;
+use Espo\Modules\LinkedActivities\Tools\Options;
 use Espo\Modules\LinkedActivities\Tools\Tasks\LinkedTaskFinder;
 use Espo\ORM\EntityManager;
 
 /**
  * GET LinkedActivities/{entityType}/{id}/tasks — the tasks of the record's Tasks panel,
  * the linked ones included. Takes the usual list parameters (select, order, primary filter,
- * where, offset, maxSize).
+ * where, offset, maxSize). Refused while the switch of Administration > Linked Activities is
+ * off: the panel then loads the native list.
  */
 class GetTasks implements Action
 {
@@ -49,6 +51,7 @@ class GetTasks implements Action
         private EntityManager $entityManager,
         private SearchParamsFetcher $searchParamsFetcher,
         private LinkedTaskFinder $finder,
+        private Options $options,
     ) {}
 
     /**
@@ -59,6 +62,10 @@ class GetTasks implements Action
      */
     public function process(Request $request): Response
     {
+        if (!$this->options->isEnabled()) {
+            throw new Forbidden("Linked Activities is turned off.");
+        }
+
         $entityType = $request->getRouteParam('entityType');
         $id = $request->getRouteParam('id');
 

@@ -80,13 +80,22 @@ class AfterUninstall
             [(string) $config->get('language')]
         ));
 
-        if ($config->has('linkedActivitiesHiddenList')) {
+        $settingList = array_filter(
+            ['linkedActivitiesHiddenList', 'linkedActivitiesEnabled'],
+            fn (string $name) => $config->has($name)
+        );
+
+        if ($settingList) {
             try {
                 $configWriter = $injectableFactory->create(ConfigWriter::class);
-                $configWriter->remove('linkedActivitiesHiddenList');
+
+                foreach ($settingList as $name) {
+                    $configWriter->remove($name);
+                }
+
                 $configWriter->save();
             } catch (Throwable $e) {
-                $this->log->warning('Linked Activities uninstall: removing the hidden rows setting failed. ' . $e->getMessage());
+                $this->log->warning('Linked Activities uninstall: removing the settings failed. ' . $e->getMessage());
             }
         }
 

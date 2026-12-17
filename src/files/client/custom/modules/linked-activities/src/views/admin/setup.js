@@ -41,6 +41,17 @@ export default class LinkedActivitiesSetupView extends MainView {
             </div>
             <div class="panel panel-default">
                 <div class="panel-body">
+                    <label class="linked-activities-enabled" style="display: flex; gap: 10px; align-items: flex-start; font-weight: normal; margin: 0;">
+                        <input type="checkbox" class="form-checkbox" data-role="enabled" style="flex: none; margin-top: 3px;">
+                        <span>
+                            <span style="font-weight: 600;">{{enabledLabel}}</span><br>
+                            <span class="text-muted">{{enabledNote}}</span>
+                        </span>
+                    </label>
+                </div>
+            </div>
+            <div class="panel panel-default">
+                <div class="panel-body">
                     <p>{{intro}}</p>
                     <div class="table-responsive" style="margin-bottom: 14px;">
                         <table class="table table-bordered table-condensed" style="width: auto; min-width: 50%;">
@@ -66,9 +77,18 @@ export default class LinkedActivitiesSetupView extends MainView {
      *         cells: Object.<string, {status: string, link?: string, reason?: string}>,
      *     }[],
      *     hiddenList: string[],
+     *     enabled: boolean,
      * }}
      */
     state
+
+    /**
+     * Whether the panels show the linked activities: the switch as on the page.
+     *
+     * @private
+     * @type {boolean}
+     */
+    enabled
 
     /**
      * Rows not shown: entity types.
@@ -92,6 +112,8 @@ export default class LinkedActivitiesSetupView extends MainView {
     data() {
         return {
             intro: this.translate('intro', 'messages', 'LinkedActivities'),
+            enabledLabel: this.translate('enabled', 'labels', 'LinkedActivities'),
+            enabledNote: this.translate('enabledNote', 'messages', 'LinkedActivities'),
             caseNote: this.translate('caseNote', 'messages', 'LinkedActivities'),
             removeNote: this.translate('removeNote', 'messages', 'LinkedActivities'),
             listNote: this.translate('listNote', 'messages', 'LinkedActivities'),
@@ -113,6 +135,15 @@ export default class LinkedActivitiesSetupView extends MainView {
         this.state = await Espo.Ajax.getRequest('LinkedActivities/setup');
         this.selected = this.getInitialSelection();
         this.hidden = new Set(this.state.hiddenList || []);
+        this.enabled = this.isInitiallyEnabled();
+    }
+
+    /**
+     * @private
+     * @return {boolean}
+     */
+    isInitiallyEnabled() {
+        return this.state.enabled !== false;
     }
 
     /**
@@ -134,6 +165,16 @@ export default class LinkedActivitiesSetupView extends MainView {
     }
 
     afterRender() {
+        const checkbox = this.element.querySelector('[data-role="enabled"]');
+
+        checkbox.checked = this.enabled;
+        checkbox.disabled = this.isSaving;
+
+        checkbox.addEventListener('change', () => {
+            this.enabled = checkbox.checked;
+            this.updateButtons();
+        });
+
         this.renderTable();
         this.updateButtons();
     }
@@ -378,13 +419,23 @@ export default class LinkedActivitiesSetupView extends MainView {
      * @return {boolean}
      */
     isChanged() {
-        const initial = this.getInitialSelection();
         const initialHidden = new Set(this.state.hiddenList || []);
 
-        return initial.size !== this.selected.size ||
-            [...initial].some(key => !this.selected.has(key)) ||
+        return this.areLinksChanged() ||
+            this.enabled !== this.isInitiallyEnabled() ||
             initialHidden.size !== this.hidden.size ||
             [...initialHidden].some(entityType => !this.hidden.has(entityType));
+    }
+
+    /**
+     * @private
+     * @return {boolean}
+     */
+    areLinksChanged() {
+        const initial = this.getInitialSelection();
+
+        return initial.size !== this.selected.size ||
+            [...initial].some(key => !this.selected.has(key));
     }
 
     /** @private */
@@ -399,6 +450,9 @@ export default class LinkedActivitiesSetupView extends MainView {
     actionCancel() {
         this.selected = this.getInitialSelection();
         this.hidden = new Set(this.state.hiddenList || []);
+        this.enabled = this.isInitiallyEnabled();
+
+        this.element.querySelector('[data-role="enabled"]').checked = this.enabled;
 
         this.renderTable();
         this.updateButtons();
@@ -446,26 +500,43 @@ export default class LinkedActivitiesSetupView extends MainView {
             links[sourceType]?.push(entityType);
         }
 
+        const linksChanged = this.areLinksChanged();
+
         this.isSaving = true;
+        this.element.querySelector('[data-role="enabled"]').disabled = true;
         this.renderTable();
         this.updateButtons();
 
-        Espo.Ui.notify(this.translate('saving', 'messages', 'LinkedActivities'));
+        Espo.Ui.notify(
+            linksChanged ?
+                this.translate('saving', 'messages', 'LinkedActivities') :
+                this.translate('saving', 'messages')
+        );
 
         try {
             this.state = await Espo.Ajax.putRequest(
                 'LinkedActivities/setup',
-                {links, hidden: [...this.hidden]},
+                {
+                    // Sent only when changed: the relationships are then checked and rebuilt.
+                    ...(linksChanged ? {links} : {}),
+                    hidden: [...this.hidden],
+                    enabled: this.enabled,
+                },
                 {timeout: 0}
             );
 
-            await Promise.all([
-                this.getMetadata().loadSkipCache(),
-                this.getLanguage().loadSkipCache(),
-            ]);
+            // The panels of this tab follow at once; the other tabs on their next load.
+            this.getConfig().set('linkedActivitiesEnabled', this.isInitiallyEnabled());
 
-            this.getHelper().broadcastChannel.postMessage('update:metadata');
-            this.getHelper().broadcastChannel.postMessage('update:language');
+            if (linksChanged) {
+                await Promise.all([
+                    this.getMetadata().loadSkipCache(),
+                    this.getLanguage().loadSkipCache(),
+                ]);
+
+                this.getHelper().broadcastChannel.postMessage('update:metadata');
+                this.getHelper().broadcastChannel.postMessage('update:language');
+            }
 
             Espo.Ui.success(this.translate('Saved'));
         }
@@ -479,6 +550,7 @@ export default class LinkedActivitiesSetupView extends MainView {
 
         this.selected = this.getInitialSelection();
         this.hidden = new Set(this.state.hiddenList || []);
+        this.enabled = this.isInitiallyEnabled();
 
         await this.reRender();
     }
